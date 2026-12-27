@@ -65,7 +65,7 @@ solve-rate; needs a larger sample.
 (`ctfImport.phase=done`, `importedCount=15`), solver sessions were created for all
 of them on `ctf-pi` (verified on the first: system 422 chars, prompt 186 chars,
 `agent-instructions` 1334 chars, 12 tools including `web_search` / `web_fetch`).
-A subset was already `candidate` by the end of the run.
+At the time of writing 13 of 15 were `candidate` and 2 still `solving` (around 01:19 local); none had errored.
 
 ## Re-run
 
