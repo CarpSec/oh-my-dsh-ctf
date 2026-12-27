@@ -5,13 +5,13 @@
 <h1 align="center">oh-my-dsh-ctf</h1>
 
 <p align="center">
-  <strong>Turn a CTF contest into a stateful workflow inside DeepSeek Harness.</strong><br>
+  <strong>A stateful CTF workspace for DeepSeek Harness.</strong><br>
   Platform import → multi-agent solving → verified flags → write-ups in Markdown, DOCX and PDF.
 </p>
 
 <p align="center">
   <a href="https://github.com/deepseek-ai/deepseek-harness"><img alt="DeepSeek Harness plugin" src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-4f8ff7"></a>
-  <img alt="version 1.0.0" src="https://img.shields.io/badge/version-1.2.0-2ea44f">
+  <img alt="version 1.2.0" src="https://img.shields.io/badge/version-1.2.0-2ea44f">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
   <a href="https://github.com/CarpSec/oh-my-dsh-ctf/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/CarpSec/oh-my-dsh-ctf"></a>
 </p>
@@ -19,30 +19,26 @@
 <p align="center">
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a>
   <br>
-  <a href="#why">Why</a> · <a href="#highlights">Highlights</a> · <a href="#screenshots">Screenshots</a> · <a href="#install">Install</a> · <a href="#usage">Usage</a> · <a href="#how-it-works">How it works</a>
+  <a href="#why">Why</a> · <a href="#highlights">Highlights</a> · <a href="#screenshots">Screenshots</a> · <a href="#install">Install</a> · <a href="#usage">Usage</a> · <a href="#pi-mode">Pi mode</a> · <a href="#how-it-works">How it works</a>
 </p>
 
 ## Why
 
-A contest is more than a pile of questions — it is a pipeline: log in, read the challenges, download attachments, dispatch solvers, chase flags, record what was confirmed, and turn the whole thing into write-ups. Most of that is bookkeeping, and bookkeeping is exactly what an LLM should not be trusted with alone.
+A contest is a pipeline: read challenges, download attachments, dispatch solvers, chase flags, record confirmations, write the reports. LLMs are good at the first parts — **the Host should keep the books**.
 
-oh-my-dsh-ctf puts the whole loop into one workspace:
-
-- **The LLM explores; the Host keeps the books.** Agents find flags and reason through answers. The Host owns state, permissions, confidence thresholds and directory boundaries.
-- **One challenge, one isolated unit.** Its own folder, its own solver session, its own status, its own evidence.
-- **A flag is only a candidate until you confirm it.** No solver can mark a challenge solved by itself; auto-submit is opt-in.
-- **Everything stays local.** State lives in `<root>/.ctf/`, files stay under your contest root.
+- **LLM explores; the Host records.** State, permissions, confidence thresholds and directory boundaries belong to the Host.
+- **One challenge, one isolated unit.** Own folder, own solver session, own status, own evidence.
+- **A flag is only a candidate until you confirm it.** Auto-submit is opt-in.
+- **Everything stays local.** State in `<root>/.ctf/`, files under your contest root.
 
 ## Highlights
 
-- **Adaptive platform import.** Use **接入平台** in the CTF section and give agent0 the platform URL and account. It adapts to the platform, logs in, reads every practical challenge — statement, category, attachments, whether a remote instance is needed — downloads attachments into `CTF/导入缓存/<importId>/`, and publishes them with `ctf_challenge_publish` (up to 20 per batch). Every challenge is created exactly like a manual one and starts its own solver session immediately, with no concurrency limit.
-- **Theory in triplicate.** One full-set session and two overlapping segment sessions answer every question independently. A unanimous answer is adopted automatically only when its minimum confidence is ≥ 0.9; any disagreement or low-confidence result goes at once to the single judge session. The judge has separate bounded search budgets and must ask you before recording a confidence below 0.8.
-- **Flag first, write-up second.** Solvers are told to report a candidate flag the moment they have one — before re-verifying or writing anything. `ctf_report_flag` stores the flag and its evidence; a wrong flag continues the same session. Turn on **自动提交（agent0 代为提交）** and agent0 submits for you; it is off by default.
-- **Check for new challenges.** After the first import, **检查新题** wakes the same platform session and adds only newly released challenges. Already-imported platform IDs are skipped and pending auto-submit work is carried over.
-- **A file sidebar built for write-ups.** The **▤ 目录** button in the DSH session header opens a sidebar with a category-grouped WP index above a collapsible directory tree with per-challenge status and `wp` badges. Both sections, every group and every node collapse; the expansion state is remembered per root. Clicking an entry reveals the file in your system file manager.
-- **Three-format write-ups.** Upload a contest template in **最终题解wp** and generate `总WP.md`, `总WP.docx`, and `总WP.pdf`; `<方向>-<题目>-wp2.md` is also written into each challenge folder.
-- **Pi mode (π).** New CTF sessions start on the minimal `ctf-pi` agent preset: a short persona, core tools (read / write / edit / bash, plus web search / fetch) and a per-challenge `AGENTS.md` for the static rules. It drops the `skill-catalog` and `time-context` injections; runtime context is reduced to the single working-directory line. The **π 模式** chip in the CTF sidebar toggles it for future sessions (off = DSH standard preset); existing sessions keep the preset they started with. DSH's compaction and the per-challenge sandbox are kept. See [docs/PI_MODE_EVAL.md](docs/PI_MODE_EVAL.md) for the measured comparison.
-- **Recoverable by design.** Authoritative state lives in `<root>/.ctf/state.json` and is never read back from Markdown. Imports are idempotent by platform ID, a `.ctf` moved to another root is discarded as stale rather than reused, and stuck auto-submits, report exports and theory solvers are recovered on startup.
+- **Adaptive platform import.** **接入平台** gives agent0 the platform URL and account: it logs in, reads every practical challenge, downloads attachments and publishes them through `ctf_challenge_publish` (≤ 20 per batch). Every challenge is created like a manual one and starts its own solver session immediately.
+- **Theory in triplicate.** One full-set session plus two overlapping segment sessions answer every question; a unanimous answer is auto-adopted only at confidence ≥ 0.9, otherwise a single judge session decides at once (and asks you below 0.8).
+- **Flag first, write-up second.** Solvers report a candidate flag the moment they have one; a wrong flag resumes the same session. **自动提交（agent0 代为提交）** is off by default.
+- **A file sidebar built for write-ups.** **▤ 目录** in the session header opens a category-grouped WP index above a collapsible directory tree with per-challenge status and `wp` badges. Clicking an entry reveals the file in your system file manager.
+- **Three-format write-ups.** **最终题解wp** turns a contest template into `总WP.md`, `总WP.docx` and `总WP.pdf`; each challenge also gets `<方向>-<题目>-wp2.md`.
+- **Pi mode (π).** CTF sessions run on a minimal agent preset — short persona, core tools + web, rules in `AGENTS.md`, no skill-catalog/time-context injection. [Details below](#pi-mode).
 
 ## Screenshots
 
@@ -58,7 +54,7 @@ oh-my-dsh-ctf puts the whole loop into one workspace:
 
 ## Install
 
-**Requirements:** the DeepSeek Harness desktop app (0.4.0-rc.1 or newer 0.4.x; `engines.dsh` is `^0.4.0-rc.1`). For write-up export you also need Python 3 with `python-docx` (DOCX) and Chrome or Chromium (PDF).
+**Requirements:** DeepSeek Harness desktop (0.4.0-rc.1 or newer 0.4.x; `engines.dsh` is `^0.4.0-rc.1`). For write-up export you also need Python 3 with `python-docx` (DOCX) and Chrome or Chromium (PDF).
 
 1. Clone or download this repository, keeping the folder intact:
 
@@ -67,71 +63,59 @@ oh-my-dsh-ctf puts the whole loop into one workspace:
    ```
 
 2. In DeepSeek Harness open **Plugins → Add plugin**, choose the folder, and enable the bundle.
-3. Click **CTF 模式** in the sidebar footer. On first entry, pick the root directory that will hold `理论题/`, `CTF/`, and `最终题解wp/`.
+3. Click **CTF 模式** in the sidebar footer. On first entry, pick the root directory that will hold `理论题/`, `CTF/` and `最终题解wp/`.
 
-Entering CTF mode opens a blank new session in the **CTF** workspace, so the chat area is ready for you right away.
-Leaving CTF mode returns to the session that was open before you entered.
-
+Entering CTF mode opens a blank session in the **CTF** workspace; leaving CTF mode returns to the session you were on before.
 To update later, `git pull` in the folder and reload the plugin.
 
 ## Usage
 
 | Workspace | What it does |
 | --- | --- |
-| **理论题** | Platform theory questions: let agent0 discover the platform, then the Host runs the three-way + full-set answering flow and routes final answers back to agent0 for submission. |
-| **CTF** | Practical challenges: create them manually or use **接入平台**; each challenge gets its folder, attachments, solver session, status, and flag verification. |
-| **最终题解wp** | Final write-ups: upload the competition template and generate the three total report files. |
+| **理论题** | Enter the platform URL and account; agent0 discovers the platform, the Host runs the three-way + full-set answering flow, and final answers go back to agent0 for submission in one batch. |
+| **CTF** | Create a challenge (`＋ 新题目`) or use **接入平台**. Each challenge folder holds `题目描述.md`, `附件/`, `分析/`, `解题脚本/`, `wp.md` and `AGENTS.md`. Candidate flags are confirmed in the challenge dialog; **检查新题** re-runs the same platform session. |
+| **最终题解wp** | Upload a contest template and generate `总WP.md`, `总WP.docx`, `总WP.pdf`. |
 
-### 理论题
+**Platform import details.** agent0 never submits flags or starts remote instances; `needsRemote` may be `null` (the solver does local analysis first). Re-importing the same contest reuses the platform session, skips already-imported platform IDs and carries pending auto-submit work. After each import the plugin writes `CTF/导入结果.json` and removes the staging directory.
 
-Enter the platform URL and account/password, then let agent0 discover the platform. The Host runs the three-way + full-set answering flow and routes final answers back to agent0 for submission.
+## Pi mode
 
-Theory solvers read and submit answers in small batches. The three segment sessions overlap so every question gets three independent answers: the full-set answer plus two segment answers. A unanimous answer is adopted automatically only when its minimum confidence is at least 0.9; a disagreement or a low-confidence unanimity goes to the one judge session immediately, without waiting for all 100 questions. The judge records each decision immediately and must ask the user before recording a decision with confidence below 0.8. The platform session records submission results in one batch.
+New CTF sessions start on the **`ctf-pi`** agent preset:
 
-### CTF
+- a 422-character persona; tools: read / write / edit / bash + `web_search` / `web_fetch`, plus the plugin's `ctf_*` protocol tools;
+- static solver rules live in `<challenge>/AGENTS.md` instead of the prompt, and the follow-up prompt is ~180 chars;
+- no `skill-catalog` or `time-context` injection; runtime context is only the working-directory line;
+- DSH's compaction and the per-challenge sandbox are kept.
 
-Create challenges from the composer dock or the sidebar button. Attachments, remote-environment gating, candidate flags, user verification, and solved highlighting are stored under the CTF root.
+The **π 模式** chip in the CTF sidebar toggles Pi mode for future sessions (off = DSH standard preset); existing sessions keep the preset they started with.
 
-**Importing from a platform:** the CTF section has an **接入平台** action. Enter the platform URL, account and password; a `challenge-platform` agent0 session logs in adaptively, reads all practical challenges, downloads attachments into `CTF/导入缓存/<importId>/`, and publishes them through `ctf_challenge_publish` in batches of at most 20. The controller creates exactly the same directory as manual creation and starts a solver session for every challenge immediately, with no concurrency limit.
-
-agent0 never submits flags and never starts remote instances. `needsRemote` may be `null` when the platform does not say, and the solver then does local analysis first.
-
-Re-importing the same contest (new challenges released mid-contest) reuses the platform session and carries over any pending auto-submit queue; platform IDs already imported are skipped and only new challenges are added (same-contest repeated imports do not create suffixed duplicates). After the first import, the sidebar keeps a **检查新题** button: one click wakes the same platform agent0 session to re-check the platform, publish only newly released challenges and dispatch solver sessions. After `ctf_challenge_finish_import` the plugin writes `CTF/导入结果.json` (all imported platform challenges of the root) and removes the staging directory.
-
-Flag verification and remote-environment handling remain the manual user flow.
-
-### 最终题解wp
-
-Upload a competition template and generate `总WP.md`, `总WP.docx`, and `总WP.pdf`.
+Measured on the same synthetic challenge: system prompt **422 vs 6676** chars, first-request context **2.3k vs 12.7k** chars, tools **12 vs 36**; both runs reached `candidate`. That is n=1 — see [docs/PI_MODE_EVAL.md](docs/PI_MODE_EVAL.md) for full numbers and caveats.
 
 ## How it works
 
-- `index.js` wires the plugin's routes, tools, and agent roles.
-- `client.js` is the UI: sidebar, file panel, dialogs, and toasts.
-- `lib/controller.js` is the Host-side state machine and workflow controller; `lib/export.js` and `scripts/export_docx.py` build the write-ups.
-- The plugin keeps its authoritative state in `<root>/.ctf/` and never reads state back from Markdown prose.
+- `index.js` wires routes, tools and agent roles; `client.js` is the UI (sidebar, file panel, dialogs); `lib/controller.js` is the Host-side state machine and workflow controller; `lib/export.js` + `scripts/export_docx.py` build the write-ups.
+- Authoritative state is `<root>/.ctf/state.json`; it is never read back from Markdown prose.
 
 ```text
 <root>/
 ├─ .ctf/                    state, settings, sessions (JSON)
 ├─ 理论题/
-├─ CTF/<方向>/<题目>/        attachments, notes, wp.md
+├─ CTF/<方向>/<题目>/       描述、附件、分析、wp.md, AGENTS.md
 └─ 最终题解wp/              总WP.md · 总WP.docx · 总WP.pdf
 ```
 
-`state.json` records the root path it belongs to. If a `.ctf` directory is moved or copied to a different root, that state is not reused: on the next initialization its state and secrets are moved to `.ctf/stale-<timestamp>/` and a fresh state is created for the new root.
+`state.json` records the root it belongs to. A `.ctf` moved to another root is not reused: on next initialization it is moved to `.ctf/stale-<timestamp>/` and a fresh state is created.
 
 ## Limitations
 
-- Platform discovery is performed by the agent0 session using its normal browser/shell/web tools; it is intentionally not a fixed platform adapter.
-- Candidate flags are never treated as solved until the user confirms them. The plugin does not contact the challenge platform for that confirmation.
-- Word/PDF export uses local converters; PDF is rendered from the merged Markdown rather than from the Word file.
-- Word export needs Python with `python-docx`; PDF export needs Chrome or Chromium.
-- Automatic workflow callbacks for an in-flight run are process-local. After a Host restart the state, files, and sessions remain, but an interrupted workflow does not automatically resume itself.
+- Platform discovery uses agent0's normal tools; it is intentionally not a fixed platform adapter.
+- Candidate flags are never treated as solved until you confirm them; the plugin does not contact the platform for that.
+- DOCX export needs Python with `python-docx`; PDF needs Chrome or Chromium, and is rendered from the merged Markdown.
+- Workflow callbacks are process-local: after a Host restart, state/files/sessions remain but an interrupted workflow does not resume itself.
 
 ## Contributing
 
-Issues and pull requests are welcome. For larger changes, please open an issue first so we can agree on the approach. If this plugin helps with your next contest, a ⭐ is appreciated.
+Issues and pull requests are welcome. For larger changes, please open an issue first. If this helps with your next contest, a ⭐ is appreciated.
 
 ## License
 

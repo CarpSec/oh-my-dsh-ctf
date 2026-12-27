@@ -3,7 +3,7 @@
   "version": "1.2.0",
   "private": true,
   "type": "module",
-  "description": "CTF mode for DeepSeek Harness: managed theory/CTF sessions, report generation, and a scoped workspace navigator.",
+  "description": "A stateful CTF workspace for DeepSeek Harness: platform import, multi-agent solving, verified flags, write-ups, and a minimal Pi mode.",
   "icon": "./icon.svg",
   "exports": {
     ".": "./index.js",
