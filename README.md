@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/deepseek-ai/deepseek-harness"><img alt="DeepSeek Harness plugin" src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-4f8ff7"></a>
-  <img alt="version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-2ea44f">
+  <img alt="version 1.0.0" src="https://img.shields.io/badge/version-1.1.0-2ea44f">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
   <a href="https://github.com/CarpSec/oh-my-dsh-ctf/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/CarpSec/oh-my-dsh-ctf"></a>
 </p>
@@ -41,6 +41,7 @@ oh-my-dsh-ctf puts the whole loop into one workspace:
 - **Check for new challenges.** After the first import, **检查新题** wakes the same platform session and adds only newly released challenges. Already-imported platform IDs are skipped and pending auto-submit work is carried over.
 - **A file sidebar built for write-ups.** The **▤ 目录** button in the DSH session header opens a sidebar with a category-grouped WP index above a collapsible directory tree with per-challenge status and `wp` badges. Both sections, every group and every node collapse; the expansion state is remembered per root. Clicking an entry reveals the file in your system file manager.
 - **Three-format write-ups.** Upload a contest template in **最终题解wp** and generate `总WP.md`, `总WP.docx`, and `总WP.pdf`; `<方向>-<题目>-wp2.md` is also written into each challenge folder.
+- **Pi mode (π).** New CTF sessions — the blank session opened when entering CTF mode, plus every solver, theory, platform and write-up session — start on the minimal `ctf-pi` agent preset: a short persona, four core tools (read / write / edit / bash) + `AGENTS.md` only, and no `runtime-context`, `skill-catalog` or `time-context` injections. The **π 模式** chip in the CTF sidebar toggles it for future sessions (off = DSH standard preset); existing sessions keep the preset they started with. DSH's compaction and the per-challenge sandbox are kept.
 - **Recoverable by design.** Authoritative state lives in `<root>/.ctf/state.json` and is never read back from Markdown. Imports are idempotent by platform ID, a `.ctf` moved to another root is discarded as stale rather than reused, and stuck auto-submits, report exports and theory solvers are recovered on startup.
 
 ## Screenshots
@@ -57,7 +58,7 @@ oh-my-dsh-ctf puts the whole loop into one workspace:
 
 ## Install
 
-**Requirements:** the DeepSeek Harness desktop app. For write-up export you also need Python 3 with `python-docx` (DOCX) and Chrome or Chromium (PDF).
+**Requirements:** the DeepSeek Harness desktop app (0.4.0-rc.1 or newer 0.4.x; `engines.dsh` is `^0.4.0-rc.1`). For write-up export you also need Python 3 with `python-docx` (DOCX) and Chrome or Chromium (PDF).
 
 1. Clone or download this repository, keeping the folder intact:
 

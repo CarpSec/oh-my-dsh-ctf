@@ -1,6 +1,6 @@
 {
   "name": "oh-my-dsh-ctf",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "CTF mode for DeepSeek Harness: managed theory/CTF sessions, report generation, and a scoped workspace navigator.",
@@ -25,7 +25,7 @@
     "README.zh-CN.md"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.2"
+    "dsh": "^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {

@@ -8,6 +8,7 @@ window.__ModuleLoader__.load({
     const MODE_KEY = 'dsh-ctf-mode'
     const LAST_ROOT_KEY = 'dsh-ctf-last-root'
     const PREV_SESSION_KEY = 'dsh-ctf-prev-session'
+    const CTF_PI_PRESET = 'ctf-pi'
     const API_BASE = '/ctf-plugin/api'
     const CUSTOM_CATEGORY = '__ctf_custom__'
     const UNLISTED_CATEGORY = '__ctf_unlisted__'
@@ -186,7 +187,9 @@ window.__ModuleLoader__.load({
         const ids = workspaceIds ?? store.snapshot?.workspaceIds ?? {}
         const target = ids.ctf || ids.theory || ids.report
         if (!target) return false
-        runtimeCtx?.uiWorkspace?.startSession?.(target)
+        const piMode = store.snapshot?.settings?.piMode !== false
+        if (piMode) runtimeCtx?.uiWorkspace?.startSession?.(target, { agentPreset: CTF_PI_PRESET })
+        else runtimeCtx?.uiWorkspace?.startSession?.(target)
         return true
       } catch (error) {
         console.error('[dsh-ctf] could not open a new session', error)
@@ -257,6 +260,17 @@ window.__ModuleLoader__.load({
         const data = await api('/challenge/import/auto-submit', { method: 'POST', body: { enabled: Boolean(enabled) } })
         acceptSnapshot(data)
         addToast(enabled ? '自动提交已开启' : '自动提交已关闭', 'info')
+      } catch (error) {
+        addToast(error?.message ?? String(error), 'warn')
+      }
+    }
+
+    async function togglePiMode() {
+      const next = !(store.snapshot?.settings?.piMode !== false)
+      try {
+        const data = await api('/settings/pi-mode', { method: 'POST', body: { enabled: next } })
+        acceptSnapshot(data)
+        addToast(next ? '已开启 Pi 模式：新建的 CTF 会话使用 ctf-pi preset' : '已切回标准模式：新建的 CTF 会话使用 DSH 标准 preset', 'info')
       } catch (error) {
         addToast(error?.message ?? String(error), 'warn')
       }
@@ -563,6 +577,16 @@ window.__ModuleLoader__.load({
           h('div', null,
             h('div', { className: 'dsh-ctf-kicker' }, 'DSH · CTF MODE'),
             h('div', { className: 'dsh-ctf-title' }, 'oh-my-dsh-ctf'),
+            h('button', {
+              type: 'button',
+              className: `dsh-ctf-pi-toggle${snap?.settings?.piMode !== false ? ' is-on' : ''}`,
+              title: snap?.settings?.piMode !== false
+                ? 'Pi 模式：新建的 CTF 会话使用极简 ctf-pi preset（点击切回标准模式）'
+                : '标准模式：新建的 CTF 会话使用 DSH 标准 preset（点击切到 Pi 模式）',
+              'aria-label': '切换 Pi 模式',
+              'aria-pressed': snap?.settings?.piMode !== false,
+              onClick: () => { void togglePiMode() },
+            }, 'π 模式'),
           ),
           h('span', { className: 'dsh-ctf-esc-hint' }, 'Esc 退出'),
         ),
@@ -1684,6 +1708,9 @@ window.__ModuleLoader__.load({
 .dsh-ctf-title { font-size:17px; line-height:1.5; font-weight:650; margin-top:3px; }
 html[data-platform=darwin]:not([data-fullscreen]) .dsh-ctf-sidebar-head { padding-top:calc(var(--dsh-frame-top-clearance, 48px) + 8px); }
 html[data-platform=darwin]:not([data-fullscreen]) .dsh-ctf-sidebar.is-collapsed { padding-top:calc(var(--dsh-frame-top-clearance, 48px) + 8px); }
+.dsh-ctf-pi-toggle { margin-top:5px; display:inline-flex; align-items:center; gap:4px; padding:1px 7px; border:1px solid var(--dsw-alias-border-l1); border-radius:999px; background:transparent; color:var(--dsw-alias-label-secondary); font:inherit; font-size:10px; line-height:1.6; cursor:pointer; }
+.dsh-ctf-pi-toggle:hover { border-color:var(--dsw-alias-border-l2); color:var(--dsw-alias-label-primary); }
+.dsh-ctf-pi-toggle.is-on { border-color:color-mix(in srgb, var(--dsw-alias-state-success-primary) 45%, transparent); background:color-mix(in srgb, var(--dsw-alias-state-success-primary) 10%, transparent); color:var(--dsw-alias-state-success-primary); }
 .dsh-ctf-esc-hint { margin-top:4px; padding:2px 7px; border:1px solid var(--dsw-alias-border-l1); border-radius:999px; font-size:10px; color:var(--dsw-alias-label-secondary); white-space:nowrap; }
 .dsh-ctf-sidebar-scroll { flex:1 1 auto; overflow-y:auto; padding:10px 10px 16px; }
 .dsh-ctf-sidebar-empty { padding:22px 16px; }

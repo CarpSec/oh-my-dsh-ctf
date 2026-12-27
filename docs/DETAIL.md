@@ -21,3 +21,4 @@ CTF 模式把 DSH 变成一个服务于一场 CTF 比赛的工作台：根目录
 - 进入 CTF 模式时播放约 2.5 秒开屏动画（旗帜标记 + 品牌字标 + 三工作区徽标 + 进度条）；任意键、点击跳过，prefers-reduced-motion 时直接跳过。
 - 进入 CTF 模式后自动在 CTF 工作区打开一个空白新会话（并通过 splash 开屏动画过渡）。
 - 退出 CTF 模式时通过 uiWorkspace.openSession 回到进入前所在的主视图会话（会话 id 存 sessionStorage，重载后仍有效）。
+- Pi 模式（π）：`ctf-pi` agent preset = 短 persona + read/write/edit/bash + AGENTS.md + 压缩；关闭 runtime-context、skill-catalog、time-context 注入。进入 CTF 模式的空白新会话与所有插件内部会话默认使用该 preset；侧栏 π 徽标可切换（只影响新会话），已有会话保留创建时的 preset。

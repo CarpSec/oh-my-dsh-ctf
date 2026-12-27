@@ -151,6 +151,13 @@ export function apply(ctx) {
         return
       }
 
+      if (sub === '/settings/pi-mode') {
+        const body = await readJson(req, 64 * 1024)
+        const state = controller.setPiMode(Boolean(body.enabled))
+        sendJson(res, 200, { ok: true, ...state })
+        return
+      }
+
       if (sub === '/file/reveal') {
         const body = await readJson(req, 64 * 1024)
         await controller.revealPath(body.path)
