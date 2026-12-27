@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/deepseek-ai/deepseek-harness"><img alt="DeepSeek Harness 插件" src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-4f8ff7"></a>
-  <img alt="版本 1.0.0" src="https://img.shields.io/badge/version-1.1.0-2ea44f">
+  <img alt="版本 1.0.0" src="https://img.shields.io/badge/version-1.2.0-2ea44f">
   <a href="LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
   <a href="https://github.com/CarpSec/oh-my-dsh-ctf/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/CarpSec/oh-my-dsh-ctf"></a>
 </p>
@@ -41,7 +41,7 @@ oh-my-dsh-ctf 把整条链路放进一个工作区：
 - **检查新题。** 首次导入后，「检查新题」唤醒同一个平台会话来重新检查平台，只新增新放出的题。已导入过的平台题号会被跳过，尚未完成的自动提交队列会继续保留。
 - **为写题解而生的文件侧边栏。** DSH 会话标题栏的「▤ 目录」按钮会打开文件侧边栏：上方是按方向分组的 WP 索引，下方是带题目状态和 `wp` 标记的可折叠目录树。两个板块、每个分组、每个节点都能折叠，展开状态按根目录记忆。点击条目会在系统文件管理器中打开所在目录。
 - **三种格式的题解。** 在「最终题解wp」上传比赛模板，生成 `总WP.md`、`总WP.docx`、`总WP.pdf`；每个题目录里还会写入 `<方向>-<题目>-wp2.md`。
-- **Pi 模式（π）。** 新建的 CTF 会话——“进入 CTF 模式”时自动打开的空白会话，以及 solver、理论题、平台、写手等所有内部会话——默认跑在最小的 `ctf-pi` agent preset 上：极短的 persona、四个核心工具（read / write / edit / bash）+ `AGENTS.md`，不注入 `runtime-context`、`skill-catalog`、`time-context`。侧栏的 **π 模式** 徽标可以切换（关掉用 DSH 标准 preset），只影响之后新建的会话；已有会话保持创建时的 preset。DSH 的压缩机制与“一题一个沙箱”照旧保留。
+- **Pi 模式（π）。** 新建的 CTF 会话默认跑在最小的 `ctf-pi` agent preset 上：极短的 persona、核心工具（read / write / edit / bash，外加 web_search / web_fetch）以及每题目录里的 `AGENTS.md`（静态规则）。它不注入 `skill-catalog` 和 `time-context`，runtime-context 只剩一行当前工作目录。侧栏的 **π 模式** 徽标可以切换（关掉用 DSH 标准 preset），只影响之后新建的会话；已有会话保持创建时的 preset。DSH 的压缩机制与“一题一个沙箱”照旧保留。实测对比见 [docs/PI_MODE_EVAL.md](docs/PI_MODE_EVAL.md)。
 - **可恢复的设计。** 权威状态在 `<root>/.ctf/state.json`，不从 Markdown 回读。导入按平台题号幂等；`.ctf` 被移到别的根目录会当作过期状态丢弃而不是复用；启动时会恢复卡住的自动提交、报告导出和理论题会话。
 
 ## 界面
