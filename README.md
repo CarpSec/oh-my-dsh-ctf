@@ -43,9 +43,9 @@ A contest is a pipeline: read challenges, download attachments, dispatch solvers
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshot-challenges.png" height="420" alt="CTF workspace: platform import progress, 检查新题, auto-submit switch, and challenge cards with status badges">
-  <img src="docs/preview.png" height="420" alt="File sidebar: WP index grouped by category above a collapsible directory tree">
-  <img src="docs/screenshot-writeups.png" height="420" alt="Write-up workspace: writer sessions and the three total report files">
+  <img src="docs/screenshot-challenges.webp" height="420" alt="CTF workspace: platform import progress, 检查新题, auto-submit switch, and challenge cards with status badges">
+  <img src="docs/preview.webp" height="420" alt="File sidebar: WP index grouped by category above a collapsible directory tree">
+  <img src="docs/screenshot-writeups.webp" height="420" alt="Write-up workspace: writer sessions and the three total report files">
 </p>
 
 <p align="center">

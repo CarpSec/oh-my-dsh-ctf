@@ -1765,8 +1765,6 @@ html[data-platform=darwin]:not([data-fullscreen]) .dsh-ctf-sidebar.is-collapsed 
 .dsh-ctf-evidence-fold pre { margin:5px 0 0; }
 .dsh-ctf-role-label { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .dsh-ctf-role-status { flex:0 0 auto; color:var(--dsw-alias-label-secondary); font-size:10px; }
-.dsh-ctf-category { margin:8px 0 10px; }
-.dsh-ctf-category-name { padding:0 4px 4px; font-size:10px; letter-spacing:.06em; color:var(--dsw-alias-label-secondary); font-weight:650; }
 .dsh-ctf-challenge { display:flex; align-items:stretch; margin:3px 0; border:1px solid transparent; border-left:3px solid transparent; border-radius:7px; background:transparent; }
 .dsh-ctf-challenge:hover { background:var(--dsw-alias-bg-layer-2); }
 .dsh-ctf-challenge.is-solved { border-left-color:var(--dsw-alias-state-success-primary); background:color-mix(in srgb, var(--dsw-alias-state-success-primary) 10%, transparent); }
@@ -1800,7 +1798,6 @@ html[data-platform=darwin]:not([data-fullscreen]) .dsh-ctf-sidebar.is-collapsed 
 .dsh-ctf-footer-action { display:flex; align-items:center; gap:7px; min-height:29px; padding:4px 8px; border:0; border-radius:6px; background:transparent; color:var(--dsw-alias-label-secondary); font:inherit; font-size:12px; cursor:pointer; }
 .dsh-ctf-footer-action:hover { color:var(--dsw-alias-label-primary); background:var(--dsw-alias-bg-layer-2); }
 .dsh-ctf-footer-glyph { display:inline-flex; align-items:center; justify-content:center; width:15px; color:var(--dsw-alias-brand-primary); font-size:15px; line-height:1; }
-.dsh-ctf-dock-anchor { display:flex; }
 .dsh-ctf-toasts { position:fixed; z-index:1700; top:64px; right:22px; -webkit-app-region:no-drag; display:flex; flex-direction:column; align-items:flex-end; gap:8px; pointer-events:none; max-width:min(390px, calc(100vw - 32px)); }
 .dsh-ctf-toast { pointer-events:auto; -webkit-app-region:no-drag; display:flex; align-items:flex-start; gap:10px; max-width:100%; padding:10px 12px; border:1px solid var(--dsw-alias-border-l2); border-left:3px solid var(--dsw-alias-brand-primary); border-radius:9px; background:var(--dsw-alias-bg-layer-2); color:var(--dsw-alias-label-primary); box-shadow:var(--dsw-elevation-prominent, 0 8px 28px rgba(0,0,0,.18)); font-size:12px; line-height:1.55; cursor:pointer; }
 .dsh-ctf-toast.is-solved, .dsh-ctf-toast.is-success { border-left-color:var(--dsw-alias-state-success-primary); }

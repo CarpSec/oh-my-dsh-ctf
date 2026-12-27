@@ -21,7 +21,7 @@ assert p['version'] >= '1.2.0'
 print('engines.dsh =', p['engines']['dsh'], '· version', p['version'])
 PY
 
-for f in docs/PI_MODE_EVAL.md docs/DETAIL.md CHANGELOG.md scripts/session-metrics.py; do
+for f in docs/PI_MODE_EVAL.md CHANGELOG.md scripts/session-metrics.py; do
   test -s "$f" || { echo "missing $f"; exit 1; }
 done
 

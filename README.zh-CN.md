@@ -43,9 +43,9 @@
 ## 界面
 
 <p align="center">
-  <img src="docs/screenshot-challenges.png" height="420" alt="CTF 工作区：平台拉题进度、检查新题、自动提交开关，以及带状态徽标的题目卡片">
-  <img src="docs/preview.png" height="420" alt="文件侧边栏：按方向分组的 WP 索引和可折叠目录树">
-  <img src="docs/screenshot-writeups.png" height="420" alt="最终题解wp 工作区：写手会话和三个总稿文件">
+  <img src="docs/screenshot-challenges.webp" height="420" alt="CTF 工作区：平台拉题进度、检查新题、自动提交开关，以及带状态徽标的题目卡片">
+  <img src="docs/preview.webp" height="420" alt="文件侧边栏：按方向分组的 WP 索引和可折叠目录树">
+  <img src="docs/screenshot-writeups.webp" height="420" alt="最终题解wp 工作区：写手会话和三个总稿文件">
 </p>
 
 <p align="center">
